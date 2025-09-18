@@ -1,0 +1,40 @@
+
+							 #include <stdio.h>
+							 #include <cs50.h>
+							 #
+							
+							// Bubble sort  worst case----> O(n^2)
+							void swap(int *a, int *b)
+							{
+							  int c = *a;
+							  *a = *b ;
+							  *b = c;
+							}
+							void Bubble (int num[] , int size){
+							for(int j =0 ; j<size ; j++)
+							{
+							  for (int i=0 ; i<(size -1) ; i++)
+							  {
+							    if(num[i] > num[i+1])
+							    {
+							      swap( &num[i] , &num[i+1]);
+							    }
+							  }
+							}
+							}
+							void print (int arr[],int size)
+							{
+							    for(int i=0;i<size; i++)
+							    {
+							       printf("%i  ",arr[i]);
+							    }
+							}
+							 int main(void){
+							int size = get_int("enter the size of arr[] = ");
+							int num[size];
+							for(int i=0 ; i<size ;i++){
+							 num[i] =get_int("num %i = ",i+1) ;
+							}
+							Bubble(num,size);
+							print(num,size);
+							 }

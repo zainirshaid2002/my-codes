@@ -1,0 +1,38 @@
+ #include <stdio.h>
+ #include <cs50.h>
+ #
+
+// Selection sort  O(n^2)
+void swap(int *a, int *b)
+{
+  int c = *a;
+  *a = *b ;
+  *b = c;
+}
+void selection (int num[] , int size){
+for (int j=0 ; j<size ;j++){
+for (int i =j+1 ; i<size; i++)
+{
+  if(num[i] < num[j])
+  {
+    swap(&num[i],&num[j]);
+  }
+}
+}
+}
+void print (int arr[],int size)
+{
+    for(int i=0;i<size; i++)
+    {
+       printf("%i  ",arr[i]);
+    }
+}
+ int main(void){
+int size = get_int("enter the size of arr[] = ");
+int num[size];
+for(int i=0 ; i<size ;i++){
+ num[i] =get_int("num %i = ",i+1) ;
+}
+selection(num,size);
+print(num,size);
+ }

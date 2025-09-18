@@ -1,0 +1,73 @@
+ #include <stdio.h>
+ #include <cs50.h>
+  #include <stdlib.h>
+
+void merge(int arr[] , int l , int m , int r)
+{
+    int i ,j ,k ;
+    int s1 = m - l +1 ; // if the array size is odd, the left subarray will have one more element than the right subarray.
+    int s2 = r - m;
+   int left[s1];
+   int right[s2];
+    for (i =0 ; i<s1 ;i++)
+    {
+        left[i]= arr[l +i];
+    }
+    for(j = 0 ; j<s2 ; j++)
+    {
+        right[j] = arr [m+1 +j];
+    }
+    i = j = 0;
+    k = l; // adding from left(beginning)
+    while(i< s1 && j< s2){//While both subarrays still have elements.
+        if(left[i] <= right[j]){
+           arr[k] = left[i];
+           i++ ;
+        }
+        else
+        {
+          arr[k] = right[j];
+          j++;
+        }
+        k++;
+        }
+        while(i<s1)
+        {
+            arr[k]=left[i];
+            i++;
+            k++;
+        }
+        while(j<s2)
+        {
+            arr[k] = right[j];
+            j++;
+            k++;
+        }
+    }
+
+
+
+void print (int arr[],int size)
+{
+   for(int i=0;i<size; i++)
+     {
+        printf("%i  ",arr[i]);
+     }
+}
+void mergesort (int arr[] , int l ,int r )
+{
+    if(l<r)
+    {
+        int m = l + (r-l)/2 ;
+       mergesort( arr, l, m);
+       mergesort(arr, m+1 , r);
+       merge(arr, l, m ,r);
+    }
+}
+ int main(void){
+   int arr[] = {90,80,70,60,50,40,30,20,10,0,-10,-20,-30};
+   int size = sizeof(arr)/ sizeof(arr[0]);
+   mergesort(arr , 0, size-1);
+   print(arr ,size);
+
+ }
